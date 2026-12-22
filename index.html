@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我的會後助手</title>
+<style>
+:root{color-scheme:light;--ink:#253a35;--muted:#71817b;--green:#236b53;--line:#dce7df;--bg:#f4f7f3;--soft:#edf4ee;--amber:#e9bd76}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI","Noto Sans TC",sans-serif}.page{max-width:900px;margin:0 auto;padding:38px 20px 70px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}.logo{font-size:12px;letter-spacing:.14em;font-weight:800;color:var(--green)}.offline{font-size:12px;border-radius:30px;background:#e7f1e9;padding:7px 12px;color:var(--green);font-weight:700}h1{font-size:clamp(32px,5vw,46px);letter-spacing:-.04em;line-height:1.15;margin:0 0 8px}.intro{margin:0;color:var(--muted)}.card{margin-top:26px;padding:25px;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 14px 38px #203d2b0a}.cardhead{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:13px}h2{font-size:17px;margin:0} .format{font-size:12px;color:var(--muted)}textarea{display:block;width:100%;height:170px;resize:vertical;border:1px solid var(--line);border-radius:14px;padding:14px;background:#fbfcfa;color:var(--ink);font:14px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;outline:none}textarea:focus{border-color:#8ab89d;box-shadow:0 0 0 3px #e5f2e8}.bar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:14px}button{cursor:pointer;border:0;border-radius:12px;font:inherit;font-weight:700}.primary{padding:11px 18px;background:var(--green);color:white}.primary:hover{background:#185a43}.hint{font-size:12px;color:var(--muted)}.error{font-size:13px;color:#a24c30;margin:13px 0 0;display:none}.listcard{padding:0;overflow:hidden}.listtop{padding:20px 23px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:15px}.progress{font-size:14px;color:var(--muted)}.progress strong{font-size:20px;color:var(--green);font-variant-numeric:tabular-nums}.items{padding:10px 14px}.item{padding:16px 12px;border-bottom:1px solid #edf1ed;display:grid;grid-template-columns:26px 1fr auto;gap:12px;align-items:start}.item:last-child{border-bottom:0}.check{appearance:none;width:21px;height:21px;border:1.5px solid #a9b9ae;border-radius:7px;margin:3px 0 0;cursor:pointer;display:grid;place-content:center}.check:checked{background:var(--green);border-color:var(--green)}.check:checked:after{content:'✓';color:#fff;font-size:15px;font-weight:800;line-height:1}.body{min-width:0}.meta{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:0 0 5px}.tag{font-size:11px;padding:3px 8px;border-radius:20px;background:var(--soft);color:#48735c}.owner,.time{font-size:12px;color:var(--muted)}.task{font-size:15px;overflow-wrap:anywhere}.item.complete .task{color:#8b9991;text-decoration:line-through}.item.complete .tag{opacity:.65}.source-toggle{margin-top:9px;padding:0;background:none;color:var(--green);font-size:12px;font-weight:700}.source{display:none;margin-top:9px;padding:10px 12px;border-left:3px solid var(--amber);background:#faf8f2;border-radius:0 9px 9px 0;color:#68736c;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}.source.open{display:block}.empty{padding:35px 18px;text-align:center;color:var(--muted)}.empty b{display:block;color:var(--ink);margin-bottom:4px}.footer{text-align:center;color:#8a9790;font-size:12px;margin-top:18px}@media(max-width:600px){.page{padding:24px 14px 45px}.card{padding:19px}.listcard{padding:0}.cardhead{display:block}.format{display:block;margin-top:5px}.bar{align-items:flex-start;flex-direction:column}.listtop{padding:17px}.item{gap:9px;padding:14px 7px}}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="top"><div class="logo">MEETING FOLLOW-UP</div><div class="offline">離線使用</div></header>
+  <h1>我的會後助手</h1><p class="intro">貼上會議資料，整理成可以逐項追蹤的清單。</p>
+  <section class="card">
+    <div class="cardhead"><h2>貼上資料</h2><span class="format">每行格式：分類 | 負責人 | 時間 | 任務 | 原句</span></div>
+    <textarea id="input" spellcheck="false" placeholder="產品 | 怡君 | 週五前 | 整理使用者回饋 | 怡君會在週五前整理使用者回饋並分享給團隊。&#10;設計 | 阿哲 | 下週二 | 更新首頁草稿 | 阿哲負責下週二前更新首頁草稿。&#10;追蹤 | 我 | 12/28 | 寄出會議摘要 | 我會在 12/28 寄出今天的會議摘要。"></textarea>
+    <div class="bar"><button class="primary" id="make">做成清單</button><span class="hint">每次重新建立會用新資料取代舊清單。</span></div>
+    <p class="error" id="error"></p>
+  </section>
+  <section class="card listcard" aria-live="polite">
+    <div class="listtop"><h2>待辦清單</h2><div class="progress"><strong id="done">0</strong> / <span id="total">0</span> 已完成</div></div>
+    <div class="items" id="items"><div class="empty"><b>還沒有清單</b>貼上資料後按「做成清單」即可開始。</div></div>
+  </section>
+  <div class="footer">清單會自動儲存在這台裝置的瀏覽器中。</div>
+</main>
+<script>
+const STORAGE='my-meeting-assistant-v1';
+const input=document.getElementById('input'), itemsEl=document.getElementById('items'), errorEl=document.getElementById('error');
+let rows=[];
+try{const saved=JSON.parse(localStorage.getItem(STORAGE)||'null');if(saved&&Array.isArray(saved.rows)){rows=saved.rows;if(typeof saved.input==='string')input.value=saved.input}}catch{}
+function save(){try{localStorage.setItem(STORAGE,JSON.stringify({rows,input:input.value}))}catch{}}
+function progress(){document.getElementById('done').textContent=rows.filter(r=>r.done).length;document.getElementById('total').textContent=rows.length}
+function render(){progress();if(!rows.length){itemsEl.innerHTML='<div class="empty"><b>還沒有清單</b>貼上資料後按「做成清單」即可開始。</div>';return}itemsEl.innerHTML='';rows.forEach((r,i)=>{const article=document.createElement('article');article.className='item'+(r.done?' complete':'');const check=document.createElement('input');check.type='checkbox';check.className='check';check.checked=!!r.done;check.setAttribute('aria-label','標記完成');check.addEventListener('change',()=>{r.done=check.checked;save();render()});const body=document.createElement('div');body.className='body';const meta=document.createElement('div');meta.className='meta';if(r.category){const tag=document.createElement('span');tag.className='tag';tag.textContent=r.category;meta.append(tag)}if(r.owner){const owner=document.createElement('span');owner.className='owner';owner.textContent='負責：'+r.owner;meta.append(owner)}if(r.time){const time=document.createElement('span');time.className='time';time.textContent='時間：'+r.time;meta.append(time)}const task=document.createElement('div');task.className='task';task.textContent=r.task||'（未填任務）';body.append(meta,task);const toggle=document.createElement('button');toggle.className='source-toggle';toggle.type='button';toggle.textContent='展開原句 ＋';const source=document.createElement('div');source.className='source';source.textContent=r.source||'（未提供原句）';toggle.addEventListener('click',()=>{const open=source.classList.toggle('open');toggle.textContent=open?'收合原句 −':'展開原句 ＋'});body.append(toggle,source);article.append(check,body);itemsEl.append(article)})}
+document.getElementById('make').addEventListener('click',()=>{const lines=input.value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);if(!lines.length){errorEl.textContent='請先貼上資料再建立清單。';errorEl.style.display='block';return}const parsed=lines.map((line,index)=>{const cols=line.split('|').map(s=>s.trim());if(cols.length!==5)return {error:`第 ${index+1} 行有 ${cols.length} 個欄位，請用 | 分成 5 欄。`};return {category:cols[0],owner:cols[1],time:cols[2],task:cols[3],source:cols[4],done:false}});const bad=parsed.find(r=>r.error);if(bad){errorEl.textContent=bad.error;errorEl.style.display='block';return}errorEl.style.display='none';rows=parsed;save();render()});
+render();
+</script>
+</body>
+</html>
